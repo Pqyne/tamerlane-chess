@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شطرنج تيمورلنك — الشطرنج الكبير</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=11" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/pieces/w_king.png" alt="شعار شطرنج تيمورلنك" />
+      <span>شطرنج تيمورلنك (الشطرنج الكبير)</span>
+    </div>
+
+    <nav class="topbar-nav">
+      <button id="btn-view-home" class="btn active">الرئيسية</button>
+      <button id="btn-view-wiki" class="btn">موسوعة القطع والقواعد</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <select id="select-theme" class="control-select" title="مظهر الرقعة">
+        <option value="lichess-brown">خشبي (Lichess)</option>
+        <option value="lichess-green">أخضر (Lichess)</option>
+        <option value="lichess-blue">أزرق (Lichess)</option>
+        <option value="timurid-gold">تيموري ذهبي</option>
+        <option value="timurid-plain">تيموري تقليدي</option>
+      </select>
+      <button id="btn-lang" class="btn" title="تغيير اللغة">EN</button>
+      <button id="btn-zen" class="btn btn-icon-only" title="وضع التركيز (z)" aria-label="وضع التركيز">
+        <svg class="btn-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </button>
+      <button id="btn-mute" class="btn btn-icon-only" title="كتم/تشغيل الصوت" aria-label="الصوت">
+        <svg class="btn-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- شاشة البداية قبل اللعب -->
+  <section id="home-view" class="home-layout">
+    <div class="home-menu-card">
+      <h1>شطرنج تيمورلنك الكبير</h1>
+      <p class="home-subtitle">الرقعة التاريخية 11×10 مع الحصنين ومحرك جمل</p>
+
+      <div class="home-menu-buttons">
+        <button id="btn-home-resume" class="btn btn-primary home-btn hidden">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>متابعة المباراة الجارية</span>
+        </button>
+        <button id="btn-home-play-ai" class="btn btn-primary home-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>اللعب ضد جمل</span>
+        </button>
+        <button id="btn-home-play-pvp" class="btn home-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>لعب محلي (لاعبان)</span>
+        </button>
+        <button id="btn-home-selfplay" class="btn home-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>شاهد جمل ضد نفسه</span>
+        </button>
+        <button id="btn-home-analyze" class="btn home-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>لوحة التحليل (Analyze)</span>
+        </button>
+        <button id="btn-home-wiki" class="btn home-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>موسوعة القطع والقواعد</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="home-preview-wrap">
+      <div id="home-preview-board" class="board-grid preview-only" data-theme="lichess-brown"></div>
+    </div>
+  </section>
+
+  <main id="play-view" class="main-layout hidden">
+    <section class="board-section">
+      <div class="turn-pill-bar">
+        <div class="clock-box hidden" id="clock-black-box">
+          <span class="clock-label">الأسود</span>
+          <span id="clock-black" class="clock-time">--:--</span>
+        </div>
+        <div class="turn-pill">
+          <span id="turn-dot" class="turn-dot white"></span>
+          <span id="turn-indicator" class="turn-badge">دور الأبيض</span>
+        </div>
+        <span id="check-banner" class="check-badge hidden">كش!</span>
+        <span id="variation-banner" class="variation-badge hidden">أنت في الوضع المخصص</span>
+        <div id="selfplay-speed-bar" class="seg-group hidden" style="max-width:220px;" title="سرعة اللعب الذاتي">
+          <button type="button" class="seg-btn" data-speed="2000">2ث</button>
+          <button type="button" class="seg-btn active" data-speed="1000">1ث</button>
+          <button type="button" class="seg-btn" data-speed="250">سريع</button>
+        </div>
+      </div>
+
+      <div class="board-wrapper">
+        <div id="eval-bar" class="eval-bar hidden" title="تقييم جمل">
+          <div id="eval-fill" class="eval-fill" style="height: 50%;"></div>
+          <span id="eval-score" class="eval-score">0.0</span>
+        </div>
+        <div class="board-container">
+          <div id="board-grid" class="board-grid" data-theme="lichess-brown"></div>
+          <svg id="board-arrows" class="board-arrows" viewBox="0 0 1300 1000" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+
+      <div class="board-actions-bar">
+        <button id="btn-new-game" class="btn btn-primary btn-vec hidden">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>لعبة جديدة</span>
+        </button>
+        <button id="btn-undo" class="btn btn-vec hidden">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+          <span>طلب Takeback</span>
+        </button>
+        <button id="btn-offer-draw" class="btn btn-vec">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/></svg>
+          <span>طلب تعادل</span>
+        </button>
+        <button id="btn-resign" class="btn btn-danger btn-vec">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          <span>استسلام</span>
+        </button>
+        <button id="btn-analyze-toggle" class="btn btn-vec">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>تحليل</span>
+        </button>
+        <button id="btn-toggle-hints" class="btn btn-vec" title="تفعيل/إخفاء شرح القطع">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>تلميح القطع</span>
+        </button>
+        <div class="clock-box hidden" id="clock-white-box">
+          <span class="clock-label">الأبيض</span>
+          <span id="clock-white" class="clock-time">--:--</span>
+        </div>
+        <button id="btn-back-mainline" class="btn btn-primary btn-vec hidden">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+          <span>العودة للمباراة الأساسية</span>
+        </button>
+        <button id="btn-play-from-here" class="btn btn-vec hidden">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>العب ضد جمل من هنا</span>
+        </button>
+        <button id="btn-king-swap" class="btn btn-danger btn-vec hidden">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          <span>تبديل الملك</span>
+        </button>
+      </div>
+      <div id="action-toast" class="action-toast hidden"></div>
+
+      <div id="inspector-strip" class="inspector-strip hidden" title="انقر لعرض/إخفاء التفاصيل">
+        <img id="inspector-img" src="assets/pieces/w_king.png" alt="القطعة" />
+        <div class="inspector-strip-text">
+          <div class="inspector-strip-head">
+            <h4 id="inspector-name">الشاه (الملك)</h4>
+            <span id="inspector-extra" class="inspector-extra"></span>
+          </div>
+          <p id="inspector-desc">انقر أو مرر المؤشر فوق أي قطعة لعرض اسمها وطريقة حركتها وترقيتها.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card sidebar-settings-row">
+        <button id="btn-open-settings" class="btn btn-vec" style="width:100%; justify-content:center;">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>إعدادات المباراة</span>
+        </button>
+        <div class="hidden">
+          <select id="select-mode"><option value="ai">ai</option><option value="pvp">pvp</option><option value="selfplay">selfplay</option></select>
+          <select id="select-ai-level"><option value="hard" selected>hard</option></select>
+          <select id="select-player-color"><option value="w" selected>w</option><option value="b">b</option></select>
+          <select id="select-variant"><option value="classic">classic</option><option value="second">second</option><option value="third">third</option><option value="standard">standard</option></select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="status-bar" style="margin-bottom: 6px;">
+          <h3>القطع المأسورة</h3>
+          <span id="material-diff" class="material-diff"></span>
+        </div>
+        <div id="captured-white" class="captured-row" title="أسرها الأبيض"></div>
+        <div id="captured-black" class="captured-row" title="أسرها الأسود"></div>
+      </div>
+
+      <div class="card">
+        <h3>سجل النقلات والتحليل</h3>
+        <div id="review-controls" class="review-controls hidden">
+          <button id="btn-rev-first" class="btn" title="البداية">|&lt;</button>
+          <button id="btn-rev-prev" class="btn" title="السابق">&lt;</button>
+          <button id="btn-rev-next" class="btn" title="التالي">&gt;</button>
+          <button id="btn-rev-last" class="btn" title="النهاية">&gt;|</button>
+        </div>
+        <div id="review-info" class="review-info hidden"></div>
+        <div id="review-tools" class="review-tools hidden">
+          <button id="btn-toggle-graph" class="btn btn-vec" style="padding:3px 8px;font-size:0.75rem;">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>الرسم البياني</span>
+          </button>
+          <button id="btn-open-export" class="btn btn-vec" style="padding:3px 8px;font-size:0.75rem;" title="حفظ / تصدير">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>حفظ / تصدير</span>
+          </button>
+        </div>
+        <svg id="eval-graph" class="eval-graph hidden" viewBox="0 0 300 54" preserveAspectRatio="none"></svg>
+        <div id="move-log" class="move-log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <section id="puzzles-view" class="wiki-container hidden">
+    <div class="wiki-rules-box">
+      <h2>ألغاز وتحديات تيمورلنك اليومية</h2>
+      <p>اختر لغزاً لتحميله على الرقعة والتدرب على تكتيكات الزرافة والجمل والحصن:</p>
+      <div id="puzzles-list" class="puzzles-grid"></div>
+    </div>
+  </section>
+
+  <section id="stats-view" class="wiki-container hidden">
+    <div class="wiki-rules-box">
+      <h2>إحصائيات اللاعب وتعلّم ستوك جمل</h2>
+      <div id="stats-summary" class="stats-grid"></div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="btn-reset-stats" class="btn btn-danger">إعادة ضبط الإحصائيات وأوزان ستوك جمل</button>
+      </div>
+      <h3 style="margin-top:18px;color:var(--text-bright);">سجل المباريات المحفوظة</h3>
+      <div id="saved-games-list" class="saved-games-list"></div>
+    </div>
+  </section>
+
+  <section id="wiki-view" class="wiki-container hidden">
+    <div class="wiki-rules-box">
+      <h2>قواعد شطرنج تيمورلنك الخاصة</h2>
+      <ul>
+        <li><strong>الرقعة والحصنان:</strong> رقعة 11×10 (110 مربعات) يضاف إليها حصنان بارزان: حصن الأبيض يمين الصف الثاني (`k2`)، وحصن الأسود يسار الصف التاسع (`a9`).</li>
+        <li><strong>الخنق خسارة:</strong> إذا لم يجد اللاعب أي نقلة قانونية وملكه ليس في كش، يُعدّ خاسراً للمباراة.</li>
+        <li><strong>الحصن:</strong> دخول الملك الأساسي لحصن الخصم يمنحه حق إعلان التعادل (أو التبديل مع الأمير/الشاه المصنوع إن وُجد). الشاه المصنوع وحده يدخل حصنه الخاص للتحصّن وسدّه.</li>
+        <li><strong>تبديل الملك:</strong> مرة واحدة في المباراة، يمكن للملك الوحيد عند تعرضه لكش أو خنق أن يبادل مكانه مع أي قطعة صديقة غير محصّنة.</li>
+        <li><strong>ترقية البيادق:</strong> كل بيدق يترقى حصراً إلى القطعة التي يمثلها؛ وبيدق الملك يترقى إلى أمير؛ وبيدق البيادق يمر بدورة من 3 مراحل ليصبح الشاه المصنوع.</li>
+      </ul>
+    </div>
+    <div id="wiki-pieces-grid" class="wiki-grid"></div>
+  </section>
+
+  <!-- نافذة خيار الحصن -->
+  <div id="citadel-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>دخل الملك حصن الخصم</h3>
+      <p>لديك قطعة ملكية أخرى على الرقعة. هل تريد إعلان التعادل أم تبديل الملك مع الأمير/الشاه المصنوع وإكمال المباراة؟</p>
+      <div class="modal-actions">
+        <button id="btn-citadel-draw" class="btn btn-primary">إعلان التعادل</button>
+        <button id="btn-citadel-swap" class="btn">تبديل وإكمال اللعب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة نهاية المباراة -->
+  <div id="gameover-modal" class="modal-backdrop hidden">
+    <div class="modal-box modal-box-rel">
+      <button id="btn-gameover-close" class="modal-close-x" title="إغلاق" aria-label="إغلاق">×</button>
+      <h3 id="gameover-title">انتهت المباراة</h3>
+      <p id="gameover-reason"></p>
+      <div class="modal-actions">
+        <button id="btn-gameover-review" class="btn btn-primary">مراجعة المباراة (Analyze)</button>
+        <button id="btn-gameover-rematch" class="btn">إعادة المباراة (Rematch)</button>
+        <button id="btn-gameover-new" class="btn">لعبة جديدة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد الطلبات -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 id="confirm-title">تأكيد</h3>
+      <p id="confirm-msg"></p>
+      <div class="modal-actions">
+        <button id="btn-confirm-yes" class="btn btn-primary">قبول</button>
+        <button id="btn-confirm-no" class="btn">رفض</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إعدادات المباراة -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-box settings-modal-box">
+      <h3>إعدادات المباراة</h3>
+      <div class="settings-section">
+        <span class="settings-label">نمط اللعب</span>
+        <div class="seg-group" data-target="select-mode">
+          <button type="button" class="seg-btn active" data-val="ai">ضد ستوك جمل</button>
+          <button type="button" class="seg-btn" data-val="pvp">لاعبان (محلي)</button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <span class="settings-label">مستوى الذكاء (ستوك جمل)</span>
+        <div class="seg-group" data-target="select-ai-level">
+          <button type="button" class="seg-btn active" data-val="hard">متقدم</button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <span class="settings-label">لونك</span>
+        <div class="seg-group" data-target="select-player-color">
+          <button type="button" class="seg-btn active" data-val="w">الأبيض</button>
+          <button type="button" class="seg-btn" data-val="b">الأسود</button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <span class="settings-label">الترتيب التاريخي</span>
+        <div class="seg-group" data-target="select-variant">
+          <button type="button" class="seg-btn active" data-val="classic">القياسي</button>
+          <button type="button" class="seg-btn" data-val="second">الثاني</button>
+          <button type="button" class="seg-btn" data-val="third">الثالث</button>
+          <button type="button" class="seg-btn" data-val="standard">شطرنج اعتيادية</button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <span class="settings-label">الوقت (الساعة الرقمية)</span>
+        <div class="seg-group" data-pref="timeControl">
+          <button type="button" class="seg-btn active" data-val="none">بدون</button>
+          <button type="button" class="seg-btn" data-val="180+2">3+2</button>
+          <button type="button" class="seg-btn" data-val="300+3">5+3</button>
+          <button type="button" class="seg-btn" data-val="600+5">10+5</button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <span class="settings-label">خيارات العرض والصوت</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btn-pref-blindfold" class="btn">اللعب الأعمى: لا</button>
+          <button type="button" id="btn-pref-coords" class="btn">الإحداثيات: داخل</button>
+          <button type="button" id="btn-pref-speech" class="btn">النطق العربي: لا</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-settings-close" class="btn btn-primary">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إعداد اللعب ضد ستوك جمل -->
+  <div id="ai-setup-modal" class="modal-backdrop hidden">
+    <div class="modal-box settings-modal-box">
+      <h3>إعداد اللعب ضد جمل</h3>
+      <div class="settings-section">
+        <span class="settings-label">مستوى جمل</span>
+        <div class="seg-group" data-ai-setup="level">
+          <button type="button" class="seg-btn active" data-val="hard">متقدم</button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <span class="settings-label">لونك</span>
+        <div class="seg-group" data-ai-setup="color">
+          <button type="button" class="seg-btn active" data-val="w">الأبيض</button>
+          <button type="button" class="seg-btn" data-val="b">الأسود</button>
+          <button type="button" class="seg-btn" data-val="random">عشوائي</button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <span class="settings-label">الترتيب التاريخي</span>
+        <div class="seg-group" data-ai-setup="variant">
+          <button type="button" class="seg-btn active" data-val="classic">القياسي</button>
+          <button type="button" class="seg-btn" data-val="second">الثاني</button>
+          <button type="button" class="seg-btn" data-val="third">الثالث</button>
+          <button type="button" class="seg-btn" data-val="standard">شطرنج اعتيادية</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-ai-setup-start" class="btn btn-primary">ابدأ اللعب</button>
+        <button id="btn-ai-setup-cancel" class="btn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الحفظ والتصدير -->
+  <div id="export-modal" class="modal-backdrop hidden">
+    <div class="modal-box modal-box-rel">
+      <button id="btn-export-close" class="modal-close-x" title="إغلاق" aria-label="إغلاق">×</button>
+      <h3>حفظ وتصدير</h3>
+      <p>اختر صيغة التصدير المطلوبة:</p>
+      <div class="modal-actions">
+        <button id="btn-export-pgn" class="btn btn-primary">نسخ PGN</button>
+        <button id="btn-export-fen" class="btn">نسخ FEN</button>
+        <button id="btn-export-png" class="btn">حفظ صورة</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="btn-exit-zen" class="btn btn-exit-zen hidden">خروج من وضع التركيز (Esc)</button>
+  <script type="module" src="js/main.js?v=15"></script>
+</body>
+</html>

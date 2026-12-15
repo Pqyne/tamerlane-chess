@@ -1,0 +1,14 @@
+{
+  "name": "tamerlane-chess",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "شطرنج تيمورلنك (الشطرنج الكبير) - موقع تفاعلي متكامل مع قطع PNG بأسلوب Lichess",
+  "scripts": {
+    "generate:pieces": "node scripts/generate_pieces.mjs",
+    "test": "node --test tests/engine.test.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
