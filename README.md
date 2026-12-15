@@ -1,32 +1,32 @@
-# شطرنج تيمورلنك الكبير (Tamerlane Chess)
+# Tamerlane Chess (Great Chess)
 
-منصة ويب تفاعلية مخصصة لإحياء **شطرنج تيمورلنك الكبير (الشطرنج التيموري)**؛ اللعبة التاريخية العريقة التي تعود إلى القرن الرابع عشر الميلادي في بلاد ما وراء النهر، والتي تُعد من أعمق وأغنى أشكال الشطرنج في التاريخ.
+An interactive web platform dedicated to reviving **Tamerlane Chess (Shatranj al-Kabir)** — the historic 14th-century chess variant from Central Asia, renowned as one of the deepest and richest forms of chess ever created.
 
-## ما هي شطرنج تيمورلنك؟
-تُلعَب شطرنج تيمورلنك على رقعة واسعة بمقاس **11×10 مربعاً (110 مربعات)** مع إضافة مربعين خاصين على الجانبين يُعرفان باسم **الحصنين (Citadels)**، ويبدأ كل لاعب بـ **28 قطعة** (56 قطعة في المجموع).
+## What is Tamerlane Chess?
+Tamerlane Chess is played on an expanded **11x10 board (110 squares)** with two additional side squares known as **Citadels**, where each player commands **28 pieces** (56 pieces in total).
 
-### أبرز القطع التاريخية وحركاتها
-- **الشاه (King):** يتحرك مربعاً واحداً في أي اتجاه، ويمكنه الدخول إلى حصن الخصم لإعلان التعادل إذا كان وحيداً أو لتوريث العرش.
-- **الأمير (Prince) والشاه المصنوع (Adventitious King):** قطع ملكية ترث العرش أو تنشأ من ترقية البيادق.
-- **الزرافة (Giraffe):** تتحرك خطوة واحدة قطرياً ثم 3 خطوات أو أكثر بشكل مستقيم دون قفز.
-- **الطليعة (Picket):** تتحرك قطرياً لمسافة خطوتين أو أكثر (لا تتحرك خطوة واحدة).
-- **الدبابة (Dabbaba):** تقفز مربعين في الاتجاهات المستقيمة.
-- **الجمل (Camel):** يقفز بمسافة (1×3) على شكل حرف L ممتد.
-- **الفيل (Elephant) والوزير (Vizier) والقائد (General):** قطع تاريخية بحركاتها الكلاسيكية.
-- **سلسلة البيادق العشرة:** لكل قطعة بيدقها الخاص الذي يترقى إليها عند الوصول للصف الأخير، مع دورة ترقية خاصة لبيدق البيادق.
+### Historic Pieces & Rules
+- **King:** Moves one square in any direction. Entering the opponent's Citadel can declare a draw when lone or pass the throne to a royal successor.
+- **Prince & Adventitious King:** Royal pieces that can inherit the throne or emerge through pawn promotion.
+- **Giraffe:** Moves one square diagonally, then 3 or more squares orthogonally without jumping.
+- **Picket:** Slides diagonally 2 or more squares (cannot move just 1 square).
+- **Dabbaba:** Jumps 2 squares orthogonally.
+- **Camel:** Jumps in an extended (1x3) L-shape.
+- **Elephant, Vizier & General:** Classical pieces with traditional movement rules.
+- **Ten-Pawn System:** Each piece type has its own dedicated pawn that promotes to it upon reaching the last rank, including the special Pawn of Pawns multi-stage cycle.
 
-## محرك جمل (Camel AI)
-يضم المشروع محرك الذكاء الاصطناعي **جمل** المصمم خصيصاً لشطرنج تيمورلنك، ويعتمد على خوارزميات بحث متقدمة (PVS، وAspiration Windows، وLMR، وQuiescence + SEE، وتقييم الحصار والحصن) مع تدريب ذاتي متوازٍ عبر آلاف المباريات.
+## Camel AI Engine
+The project features **Camel**, a dedicated search engine built for Tamerlane Chess using Principal Variation Search (PVS), Aspiration Windows, Late Move Reductions (LMR), Quiescence Search + SEE, Citadel defense, and parallel SPSA self-play training.
 
-## التشغيل السريع (Windows)
-1. لتشغيل اللعبة محلياً: انقر نقراً مزدوجاً على `start_game.bat` ثم افتح `http://127.0.0.1:8080`.
-2. لتدريب محرك جمل: شغّل `train_camel.bat`.
+## Quick Start (Windows)
+1. Double-click `start_game.bat` and open `http://127.0.0.1:8080`.
+2. To run parallel self-play training for Camel AI, launch `train_camel.bat`.
 
-## الأوامر البرمجية
+## CLI Commands
 ```bash
-# تشغيل اختبارات قواعد شطرنج تيمورلنك
+# Run Tamerlane Chess unit tests
 npm test
 
-# قياس أداء محرك جمل
+# Benchmark Camel AI search speed
 node scripts/train_stockcamel.mjs --bench
 ```
