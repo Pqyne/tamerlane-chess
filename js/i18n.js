@@ -79,9 +79,9 @@ export const I18N = {
 
 export function getSavedLang() {
   try {
-    return localStorage.getItem('tamerlane_lang') || 'ar';
+    return localStorage.getItem('tamerlane_lang') || 'en';
   } catch {
-    return 'ar';
+    return 'en';
   }
 }
 
