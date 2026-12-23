@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen2.5-coder:7b-instruct-q4_K_M",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
+      "models": {
+        "qwen2.5-coder:7b-instruct-q4_K_M": {
+          "name": "Qwen 2.5 Coder 7B (Local)"
+        },
+        "qwen3:8b": {
+          "name": "Qwen 3 8B (Local)"
+        },
+        "qwen3.5:4b-q4_K_M": {
+          "name": "Qwen 3.5 4B (Local)"
+        },
+        "deepseek-r1:8b": {
+          "name": "DeepSeek R1 8B (Local)"
+        }
+      }
+    }
+  }
+}
